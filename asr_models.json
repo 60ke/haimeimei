@@ -1,0 +1,126 @@
+{
+  "whisper-tiny": [
+    {
+      "file": "ggml-tiny.bin",
+      "size": 77691713,
+      "digest": "be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21",
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny.bin"
+    }
+  ],
+  "whisper-base": [
+    {
+      "file": "ggml-base.bin",
+      "size": 147951465,
+      "digest": "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe",
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.bin"
+    }
+  ],
+  "whisper-small": [
+    {
+      "file": "ggml-small.bin",
+      "size": 487601967,
+      "digest": "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b",
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small.bin"
+    }
+  ],
+  "whisper-medium": [
+    {
+      "file": "ggml-medium.bin",
+      "size": 1533763059,
+      "digest": "6c14d5adee5f86394037b4e4e8b59f1673b6cee10e3cf0b11bbdbee79c156208",
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-medium.bin"
+    }
+  ],
+  "whisper-large-v3": [
+    {
+      "file": "ggml-large-v3.bin",
+      "size": 3095033483,
+      "digest": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3.bin"
+    }
+  ],
+  "whisper-large-v3-turbo": [
+    {
+      "file": "ggml-large-v3-turbo.bin",
+      "size": 1624555275,
+      "digest": "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69",
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo.bin"
+    }
+  ],
+  "qwen-0.6b": [
+    {
+      "file": "conv_frontend.onnx",
+      "size": 44148281,
+      "digest": "d22dc4423e0940e49884e903d2ea2f7e5567c14fc1aed97e4e26d6b8f208ef9e",
+      "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/68818b2313fe77bd06f6a7c5068ff3ef59d02b8a/conv_frontend.onnx"
+    },
+    {
+      "file": "decoder.int8.onnx",
+      "size": 755914231,
+      "digest": "4f6885be5959ae26af3089d38ee7972c5fafbeeb1cf8d5e76eab6d8b61ca5771",
+      "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/68818b2313fe77bd06f6a7c5068ff3ef59d02b8a/decoder.int8.onnx"
+    },
+    {
+      "file": "encoder.int8.onnx",
+      "size": 182491662,
+      "digest": "60748d3e6744a57c9c91e1b17424a6c2990567e8adceb0783940c03ed98fa9d9",
+      "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/68818b2313fe77bd06f6a7c5068ff3ef59d02b8a/encoder.int8.onnx"
+    },
+    {
+      "file": "tokenizer/merges.txt",
+      "size": 1671853,
+      "digest": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/68818b2313fe77bd06f6a7c5068ff3ef59d02b8a/tokenizer/merges.txt"
+    },
+    {
+      "file": "tokenizer/tokenizer_config.json",
+      "size": 12487,
+      "digest": "4942d005604266809309cabc9f4e9cb89ce855d59b14681fdc0e1cc62ea26c4c",
+      "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/68818b2313fe77bd06f6a7c5068ff3ef59d02b8a/tokenizer/tokenizer_config.json"
+    },
+    {
+      "file": "tokenizer/vocab.json",
+      "size": 2776833,
+      "digest": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/68818b2313fe77bd06f6a7c5068ff3ef59d02b8a/tokenizer/vocab.json"
+    }
+  ],
+  "qwen-1.7b": [
+    {
+      "file": "conv_frontend.onnx",
+      "size": 48080441,
+      "digest": "fa894a4ba53da6a4238f2a6ca0b09362e505d39cecbd646051b033e2e8d7e2fb",
+      "url": "https://huggingface.co/ilmina/qwen3-asr-1.7b-sherpa-onnx/resolve/66fb5ea2d4d1682ff8a663bf7e788913604996a0/conv_frontend.onnx"
+    },
+    {
+      "file": "decoder.int8.onnx",
+      "size": 2037458645,
+      "digest": "c43c853fa6e97d08365cb8a5502b360b595cd43c00dc60e4d8ca7cc18cad460b",
+      "url": "https://huggingface.co/ilmina/qwen3-asr-1.7b-sherpa-onnx/resolve/66fb5ea2d4d1682ff8a663bf7e788913604996a0/decoder.int8.onnx"
+    },
+    {
+      "file": "encoder.int8.onnx",
+      "size": 314222162,
+      "digest": "436fbd910a0c8914851e5ac1354e807be9f283d08a5da728adaa609731c41469",
+      "url": "https://huggingface.co/ilmina/qwen3-asr-1.7b-sherpa-onnx/resolve/66fb5ea2d4d1682ff8a663bf7e788913604996a0/encoder.int8.onnx"
+    },
+    {
+      "file": "tokenizer/merges.txt",
+      "size": 1671853,
+      "digest": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "url": "https://huggingface.co/ilmina/qwen3-asr-1.7b-sherpa-onnx/resolve/66fb5ea2d4d1682ff8a663bf7e788913604996a0/tokenizer/merges.txt"
+    },
+    {
+      "file": "tokenizer/tokenizer_config.json",
+      "size": 12487,
+      "digest": "b93109843922a40c6654c5449d3bf95372267c66",
+      "url": "https://huggingface.co/ilmina/qwen3-asr-1.7b-sherpa-onnx/resolve/66fb5ea2d4d1682ff8a663bf7e788913604996a0/tokenizer/tokenizer_config.json"
+    },
+    {
+      "file": "tokenizer/vocab.json",
+      "size": 2776833,
+      "digest": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "url": "https://huggingface.co/ilmina/qwen3-asr-1.7b-sherpa-onnx/resolve/66fb5ea2d4d1682ff8a663bf7e788913604996a0/tokenizer/vocab.json"
+    }
+  ]
+}
