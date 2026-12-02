@@ -17,6 +17,10 @@ The current application uses **Python, PyQt6, and KDE Plasma on Wayland**. The i
 | History and vocabulary | Search translation history, save words, back up and restore data, merge vocabulary across devices, propagate deletions, and restore older revisions. |
 | Vocabulary sync | Use a secret GitHub Gist, Google Drive, OneDrive, WebDAV, or S3-compatible storage. Gist uses gh. The other four use rclone. |
 
+## Install
+
+Download `hanmeimei-linux-amd64.deb` from [Releases](https://github.com/60ke/hanmeimei/releases/latest), run `sudo apt install ./hanmeimei-linux-amd64.deb`, then open Hanmeimei from the KDE application menu. Alternatively, make `hanmeimei-x86_64.AppImage` executable with `chmod +x` and launch it. The AppImage uses the system Python and Qt runtime dependencies listed below.
+
 ## Run from source
 
 In a KDE Plasma Wayland session, install the base GUI dependencies and build the native Wayland helper.

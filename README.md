@@ -17,6 +17,10 @@
 | 历史与生词 | 搜索翻译历史、收藏生词、备份与恢复。生词库可合并其他设备的词条、同步删除并恢复历史版本。 |
 | 在线同步 | 支持私密 GitHub Gist、Google Drive、OneDrive、WebDAV 和 S3 兼容存储。Gist 使用 gh，其他四种使用 rclone。 |
 
+## 安装
+
+在 [Releases](https://github.com/60ke/hanmeimei/releases/latest) 下载 `hanmeimei-linux-amd64.deb`，执行 `sudo apt install ./hanmeimei-linux-amd64.deb`，然后从 KDE 应用菜单打开「韩梅梅」。单文件版 `hanmeimei-x86_64.AppImage` 可用 `chmod +x` 添加执行权限后启动，依赖下节列出的系统 Python 和 Qt 运行库。
+
 ## 从源码运行
 
 在 KDE Plasma / Wayland 会话中执行。以下命令安装 GUI 和本地 Wayland 辅助程序的基础依赖。

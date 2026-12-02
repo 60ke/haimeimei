@@ -20,7 +20,7 @@ jobs:
       - name: Install build and smoke-test dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends build-essential libwayland-bin libwayland-dev python3-pil python3-pyqt6 python3-packaging
+          sudo apt-get install -y --no-install-recommends build-essential libwayland-bin libwayland-dev python3-pil python3-pyqt6 python3-packaging squashfs-tools
 
       - name: Compile Wayland helper and check Python sources
         run: |
@@ -48,10 +48,31 @@ jobs:
           ./capture_api.py --list | jq -e 'any(.[]; .name == "capture")'
           ./plugin_dev.py --list | jq -e 'any(.[]; .name == "build")'
 
+      - name: Build and test installable packages
+        env:
+          REF: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          version="0.0.$GITHUB_RUN_NUMBER"
+          if [[ "$REF_TYPE" == tag ]]; then version="${REF#v}"; fi
+          runtime="$RUNNER_TEMP/runtime-x86_64"
+          curl -fLsS --retry 3 -H 'Accept: application/octet-stream' \
+            https://api.github.com/repos/AppImage/type2-runtime/releases/assets/657374641 -o "$runtime"
+          echo "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46  $runtime" | sha256sum --check
+          bash packaging/linux.sh "$RUNNER_TEMP/hanmeimei" dist "$version" "$runtime"
+          sudo apt-get install -y --no-install-recommends ./dist/hanmeimei-linux-amd64.deb
+          test -x /usr/lib/hanmeimei/build/primary
+          # Exercise the real application entry without a running KDE session or model.
+          export XDG_CONFIG_HOME="$(mktemp -d)"
+          mkdir "$XDG_CONFIG_HOME/manggo-replica"
+          echo '{"engine":"local"}' > "$XDG_CONFIG_HOME/manggo-replica/settings.json"
+          printf 'hello' | hanmeimei --translate en en | grep -Fx hello
+          printf 'hello' | dist/hanmeimei-x86_64.AppImage --appimage-extract-and-run --translate en en | grep -Fx hello
+
       - uses: actions/upload-artifact@v7
         with:
           name: hanmeimei-linux-x86_64
-          path: dist/hanmeimei-linux-x86_64.tar.gz
+          path: dist/
           if-no-files-found: error
 
   release:
@@ -70,10 +91,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          asset=dist/hanmeimei-linux-x86_64.tar.gz
+          assets=(dist/*.deb dist/*.AppImage dist/*.tar.gz)
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$asset" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release upload "$TAG" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --clobber
           else
-            gh release create "$TAG" "$asset" --repo "$GITHUB_REPOSITORY" --verify-tag \
-              --title "韩梅梅 $TAG" --notes "Linux x86_64 · KDE Plasma / Wayland. 解压后运行 ./app.py。Python 运行依赖见 README。"
+            gh release create "$TAG" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --verify-tag \
+              --title "韩梅梅 $TAG" --notes "Linux x86_64 · KDE Plasma / Wayland. Kubuntu 请下载 .deb，用 sudo apt install ./hanmeimei-linux-amd64.deb 安装，再从菜单启动。AppImage 需要系统 Python 和 PyQt6 等运行依赖。"
           fi
