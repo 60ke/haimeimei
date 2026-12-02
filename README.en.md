@@ -17,6 +17,10 @@ The current application uses **Python, PyQt6, and KDE Plasma on Wayland**. The i
 | History and vocabulary | Search translation history, save words, back up and restore data, merge vocabulary across devices, propagate deletions, and restore older revisions. |
 | Vocabulary sync | Use a secret GitHub Gist, Google Drive, OneDrive, WebDAV, or S3-compatible storage. Gist uses gh. The other four use rclone. |
 
+## Automated builds
+
+After a push, pull request, or manual run, open a successful [GitHub Actions build](https://github.com/60ke/haimeimei/actions/workflows/build.yml) and download the Linux x86_64 archive under **Artifacts**. Extract the ZIP and the tar.gz inside it, install the Python runtime dependencies listed below, then run `./app.py` from the application directory. The archive includes the compiled Wayland helper.
+
 ## Run from source
 
 In a KDE Plasma Wayland session, install the base GUI dependencies and build the native Wayland helper.

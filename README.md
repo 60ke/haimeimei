@@ -17,6 +17,10 @@
 | 历史与生词 | 搜索翻译历史、收藏生词、备份与恢复。生词库可合并其他设备的词条、同步删除并恢复历史版本。 |
 | 在线同步 | 支持私密 GitHub Gist、Google Drive、OneDrive、WebDAV 和 S3 兼容存储。Gist 使用 gh，其他四种使用 rclone。 |
 
+## 自动构建
+
+推送代码、提交拉取请求或手动运行工作流后，可在 [GitHub Actions](https://github.com/60ke/haimeimei/actions/workflows/build.yml) 打开成功的运行，从 **Artifacts** 下载 Linux x86_64 构建。解开下载的 ZIP 和其中的 tar.gz 后，安装下节列出的 Python 运行依赖，再从应用目录执行 `./app.py`。归档已包含编译好的 Wayland 辅助程序。
+
 ## 从源码运行
 
 在 KDE Plasma / Wayland 会话中执行。以下命令安装 GUI 和本地 Wayland 辅助程序的基础依赖。

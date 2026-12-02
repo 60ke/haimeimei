@@ -1,0 +1,55 @@
+name: Build Linux desktop
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build and smoke-test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential libwayland-bin libwayland-dev python3-pil python3-pyqt6 python3-packaging
+
+      - name: Compile Wayland helper and check Python sources
+        run: |
+          sh native/build.sh
+          test -x build/primary
+          /usr/bin/python3 -m compileall -q .
+
+      - name: Assemble Linux archive
+        run: |
+          root="$RUNNER_TEMP/haimeimei"
+          mkdir -p "$root/build" dist
+          git archive HEAD -- '*.py' '*.js' '*.json' '*.md' LICENSE assets vendor native ocr ':!tests' ':!tools' ':!test_*.py' | tar -x -C "$root"
+          install -m 755 build/primary "$root/build/primary"
+          tar -C "$RUNNER_TEMP" -czf dist/haimeimei-linux-x86_64.tar.gz haimeimei
+
+      - name: Smoke-test extracted artifact
+        run: |
+          unpack=$(mktemp -d)
+          tar -xzf dist/haimeimei-linux-x86_64.tar.gz -C "$unpack"
+          cd "$unpack/haimeimei"
+          ldd -r build/primary > "$RUNNER_TEMP/primary-libraries.txt"
+          if grep -E 'not found|undefined symbol' "$RUNNER_TEMP/primary-libraries.txt"; then exit 1; fi
+          test -x app.py
+          test -s assets/hanmeimei/hanmeimei-portrait.png
+          ./capture_api.py --list | jq -e 'any(.[]; .name == "capture")'
+          ./plugin_dev.py --list | jq -e 'any(.[]; .name == "build")'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: haimeimei-linux-x86_64
+          path: dist/haimeimei-linux-x86_64.tar.gz
+          if-no-files-found: error
