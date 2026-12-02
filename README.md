@@ -1,6 +1,6 @@
-# 韩梅梅 · Haimeimei
+# 韩梅梅 · Hanmeimei
 
-**简体中文** · [English](README.en.md)
+**简体中文** · [English](README.en.md) · [下载 Linux 版](https://github.com/60ke/hanmeimei/releases/latest)
 
 韩梅梅是一款面向 Linux 桌面的翻译与划词工具。你可以选中一段文字直接翻译，在截图上识别文字并生成译图，或把查过的词加入可跨设备同步的生词本。应用也将截图处理和插件开发开放成命令行与 MCP 工具，供 AI Agent 调用。
 
@@ -17,17 +17,13 @@
 | 历史与生词 | 搜索翻译历史、收藏生词、备份与恢复。生词库可合并其他设备的词条、同步删除并恢复历史版本。 |
 | 在线同步 | 支持私密 GitHub Gist、Google Drive、OneDrive、WebDAV 和 S3 兼容存储。Gist 使用 gh，其他四种使用 rclone。 |
 
-## 自动构建
-
-推送代码、提交拉取请求或手动运行工作流后，可在 [GitHub Actions](https://github.com/60ke/haimeimei/actions/workflows/build.yml) 打开成功的运行，从 **Artifacts** 下载 Linux x86_64 构建。解开下载的 ZIP 和其中的 tar.gz 后，安装下节列出的 Python 运行依赖，再从应用目录执行 `./app.py`。归档已包含编译好的 Wayland 辅助程序。
-
 ## 从源码运行
 
 在 KDE Plasma / Wayland 会话中执行。以下命令安装 GUI 和本地 Wayland 辅助程序的基础依赖。
 
 ```sh
-git clone https://github.com/60ke/haimeimei.git
-cd haimeimei
+git clone https://github.com/60ke/hanmeimei.git
+cd hanmeimei
 sudo apt install python3-pyqt6 python3-gi python3-pil python3-packaging python3-evdev python3-websockets gir1.2-atspi-2.0 build-essential libwayland-dev libwayland-bin
 sh native/build.sh
 /usr/bin/python3 app.py
@@ -48,12 +44,12 @@ sh native/build.sh
 ```json
 {
   "mcpServers": {
-    "haimeimei-capture": {
-      "command": "/absolute/path/to/haimeimei/capture_api.py",
+    "hanmeimei-capture": {
+      "command": "/absolute/path/to/hanmeimei/capture_api.py",
       "args": ["--mcp"]
     },
-    "haimeimei-plugin-dev": {
-      "command": "/absolute/path/to/haimeimei/plugin_dev.py",
+    "hanmeimei-plugin-dev": {
+      "command": "/absolute/path/to/hanmeimei/plugin_dev.py",
       "args": ["--mcp"]
     }
   }

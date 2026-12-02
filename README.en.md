@@ -1,8 +1,8 @@
-# Haimeimei · 韩梅梅
+# Hanmeimei · 韩梅梅
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [Download for Linux](https://github.com/60ke/hanmeimei/releases/latest)
 
-Haimeimei is a Linux desktop translator for selected text, screenshots, and vocabulary study. Translate a selection in place, read or translate text in an image, and keep a wordbook in sync across devices. Agents can use the same screenshot tools and build plugins through a CLI or MCP.
+Hanmeimei is a Linux desktop translator for selected text, screenshots, and vocabulary study. Translate a selection in place, read or translate text in an image, and keep a wordbook in sync across devices. Agents can use the same screenshot tools and build plugins through a CLI or MCP.
 
 The current application uses **Python, PyQt6, and KDE Plasma on Wayland**. The instructions below target Kubuntu. Global shortcuts, interactive capture, and plugin isolation use Linux-specific components. There are no macOS, Windows, or Flutter releases yet.
 
@@ -17,17 +17,13 @@ The current application uses **Python, PyQt6, and KDE Plasma on Wayland**. The i
 | History and vocabulary | Search translation history, save words, back up and restore data, merge vocabulary across devices, propagate deletions, and restore older revisions. |
 | Vocabulary sync | Use a secret GitHub Gist, Google Drive, OneDrive, WebDAV, or S3-compatible storage. Gist uses gh. The other four use rclone. |
 
-## Automated builds
-
-After a push, pull request, or manual run, open a successful [GitHub Actions build](https://github.com/60ke/haimeimei/actions/workflows/build.yml) and download the Linux x86_64 archive under **Artifacts**. Extract the ZIP and the tar.gz inside it, install the Python runtime dependencies listed below, then run `./app.py` from the application directory. The archive includes the compiled Wayland helper.
-
 ## Run from source
 
 In a KDE Plasma Wayland session, install the base GUI dependencies and build the native Wayland helper.
 
 ```sh
-git clone https://github.com/60ke/haimeimei.git
-cd haimeimei
+git clone https://github.com/60ke/hanmeimei.git
+cd hanmeimei
 sudo apt install python3-pyqt6 python3-gi python3-pil python3-packaging python3-evdev python3-websockets gir1.2-atspi-2.0 build-essential libwayland-dev libwayland-bin
 sh native/build.sh
 /usr/bin/python3 app.py
@@ -48,12 +44,12 @@ Both executables provide a JSON CLI and an **MCP stdio** server. Enable either o
 ```json
 {
   "mcpServers": {
-    "haimeimei-capture": {
-      "command": "/absolute/path/to/haimeimei/capture_api.py",
+    "hanmeimei-capture": {
+      "command": "/absolute/path/to/hanmeimei/capture_api.py",
       "args": ["--mcp"]
     },
-    "haimeimei-plugin-dev": {
-      "command": "/absolute/path/to/haimeimei/plugin_dev.py",
+    "hanmeimei-plugin-dev": {
+      "command": "/absolute/path/to/hanmeimei/plugin_dev.py",
       "args": ["--mcp"]
     }
   }
@@ -71,4 +67,4 @@ echo '{"kind":"action","id":"local.join-lines","name":"Join lines"}' | ./plugin_
 
 ## Verification and license
 
-Run `/usr/bin/python3 tests/plugin_development.py` to exercise all five plugin types and the install, upgrade, and application translation paths. Capture and sync integration tests require their respective desktop tools or models. Some compatibility tests require local reference exports. Haimeimei carries the project's GPL license. Third-party components retain their own licenses. [Project license](LICENSE) · [CryptoJS](vendor/crypto-js/LICENSE) · [PaddleOCR](ocr/PaddleOCR-LICENSE)
+Run `/usr/bin/python3 tests/plugin_development.py` to exercise all five plugin types and the install, upgrade, and application translation paths. Capture and sync integration tests require their respective desktop tools or models. Some compatibility tests require local reference exports. Hanmeimei carries the project's GPL license. Third-party components retain their own licenses. [Project license](LICENSE) · [CryptoJS](vendor/crypto-js/LICENSE) · [PaddleOCR](ocr/PaddleOCR-LICENSE)

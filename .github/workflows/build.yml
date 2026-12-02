@@ -30,17 +30,17 @@ jobs:
 
       - name: Assemble Linux archive
         run: |
-          root="$RUNNER_TEMP/haimeimei"
+          root="$RUNNER_TEMP/hanmeimei"
           mkdir -p "$root/build" dist
           git archive HEAD -- '*.py' '*.js' '*.json' '*.md' LICENSE assets vendor native ocr ':!tests' ':!tools' ':!test_*.py' | tar -x -C "$root"
           install -m 755 build/primary "$root/build/primary"
-          tar -C "$RUNNER_TEMP" -czf dist/haimeimei-linux-x86_64.tar.gz haimeimei
+          tar -C "$RUNNER_TEMP" -czf dist/hanmeimei-linux-x86_64.tar.gz hanmeimei
 
       - name: Smoke-test extracted artifact
         run: |
           unpack=$(mktemp -d)
-          tar -xzf dist/haimeimei-linux-x86_64.tar.gz -C "$unpack"
-          cd "$unpack/haimeimei"
+          tar -xzf dist/hanmeimei-linux-x86_64.tar.gz -C "$unpack"
+          cd "$unpack/hanmeimei"
           ldd -r build/primary > "$RUNNER_TEMP/primary-libraries.txt"
           if grep -E 'not found|undefined symbol' "$RUNNER_TEMP/primary-libraries.txt"; then exit 1; fi
           test -x app.py
@@ -50,6 +50,30 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: haimeimei-linux-x86_64
-          path: dist/haimeimei-linux-x86_64.tar.gz
+          name: hanmeimei-linux-x86_64
+          path: dist/hanmeimei-linux-x86_64.tar.gz
           if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: hanmeimei-linux-x86_64
+          path: dist
+      - name: Publish tested Linux package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          asset=dist/hanmeimei-linux-x86_64.tar.gz
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$asset" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" "$asset" --repo "$GITHUB_REPOSITORY" --verify-tag \
+              --title "韩梅梅 $TAG" --notes "Linux x86_64 · KDE Plasma / Wayland. 解压后运行 ./app.py。Python 运行依赖见 README。"
+          fi

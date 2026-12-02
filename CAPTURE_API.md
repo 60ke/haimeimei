@@ -1,6 +1,6 @@
 # 韩梅梅截图 API
 
-本机命令为 `/absolute/path/to/haimeimei/capture_api.py`。使用同一个 Linux 图形会话运行 Agent，即可截图、贴图或打开编辑器。处理已有图片可直接传文件路径。
+本机命令为 `/absolute/path/to/hanmeimei/capture_api.py`。使用同一个 Linux 图形会话运行 Agent，即可截图、贴图或打开编辑器。处理已有图片可直接传文件路径。
 
 ## MCP 客户端
 
@@ -10,7 +10,7 @@
 {
   "mcpServers": {
     "hanmeimei-capture": {
-      "command": "/absolute/path/to/haimeimei/capture_api.py",
+      "command": "/absolute/path/to/hanmeimei/capture_api.py",
       "args": ["--mcp"]
     }
   }
